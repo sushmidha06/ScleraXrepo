@@ -1,0 +1,169 @@
+#!/bin/bash
+# install_service_linux.sh
+# Installs ScleraX Linux collectors as systemd services.
+# Run with: sudo ./install_service_linux.sh
+
+set -e
+
+INSTALL_DIR="/opt/soc-testing/collectors"
+LOG_DIR="/opt/soc-testing/logs"
+SERVICE_USER="root"
+
+echo "[ScleraX] Installing Linux collectors..."
+
+# 1. Create directories
+mkdir -p "$INSTALL_DIR"
+mkdir -p "$LOG_DIR"
+
+# 2. Copy collector files (assumes they're in current directory)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [ -f "$SCRIPT_DIR/collector.py" ]; then
+    cp "$SCRIPT_DIR/collector.py" "$INSTALL_DIR/"
+    echo "[ScleraX] Copied collector.py"
+else
+    echo "[ScleraX] ERROR: collector.py not found in $SCRIPT_DIR"
+    exit 1
+fi
+
+if [ -f "$SCRIPT_DIR/firewall_collector.py" ]; then
+    cp "$SCRIPT_DIR/firewall_collector.py" "$INSTALL_DIR/"
+    echo "[ScleraX] Copied firewall_collector.py"
+else
+    echo "[ScleraX] WARNING: firewall_collector.py not found, skipping"
+fi
+
+if [ -f "$SCRIPT_DIR/risk_scoring.py" ]; then
+    cp "$SCRIPT_DIR/risk_scoring.py" "$INSTALL_DIR/"
+    echo "[ScleraX] Copied risk_scoring.py"
+fi
+
+# 3. Install dependencies (assumes python3 already installed)
+pip3 install --quiet --break-system-packages watchdog || \
+pip3 install --quiet watchdog || \
+echo "[ScleraX] WARNING: pip install failed, you may need to install dependencies manually"
+
+# 4. Create auth collector service
+cat > /etc/systemd/system/ScleraX-auth.service << 'EOF'
+[Unit]
+Description=ScleraX Linux Auth Log Collector
+After=network.target
+Documentation=https://github.com/your-org/ScleraX-ai
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/soc-testing/collectors
+ExecStart=/usr/bin/python3 /opt/soc-testing/collectors/auth_collector.py
+Restart=always
+RestartSec=5
+StartLimitInterval=60
+StartLimitBurst=3
+
+# Logging
+StandardOutput=append:/opt/soc-testing/logs/auth.out.log
+StandardError=append:/opt/soc-testing/logs/auth.err.log
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/soc-testing/logs /var/log
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+echo "[ScleraX] Created /etc/systemd/system/ScleraX-auth.service"
+
+# 5. Create system/firewall collector service
+cat > /etc/systemd/system/ScleraX-system.service << 'EOF'
+[Unit]
+Description=ScleraX Linux System & Firewall Collector
+After=network.target
+Documentation=https://github.com/your-org/ScleraX-ai
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/soc-testing/collectors
+ExecStart=/usr/bin/python3 /opt/soc-testing/collectors/system_firewall_collector.py
+Restart=always
+RestartSec=5
+StartLimitInterval=60
+StartLimitBurst=3
+
+# Logging
+StandardOutput=append:/opt/soc-testing/logs/system.out.log
+StandardError=append:/opt/soc-testing/logs/system.err.log
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/soc-testing/logs /var/log
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+echo "[ScleraX] Created /etc/systemd/system/ScleraX-system.service"
+
+# 6. Create logrotate config (prevent disk fill)
+cat > /etc/logrotate.d/ScleraX << 'EOF'
+/opt/soc-testing/logs/*.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 root root
+    sharedscripts
+    postrotate
+        # Reload doesn't apply to plain files; no action needed
+    endscript
+}
+
+/opt/soc-testing/logs/*.jsonl {
+    daily
+    rotate 7
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}
+EOF
+
+echo "[ScleraX] Created /etc/logrotate.d/ScleraX"
+
+# 7. Reload systemd, enable, and start
+systemctl daemon-reload
+systemctl enable ScleraX-auth.service
+systemctl enable ScleraX-system.service
+systemctl start ScleraX-auth.service
+systemctl start ScleraX-system.service
+
+sleep 2
+
+echo ""
+echo "[ScleraX] ========================================"
+echo "[ScleraX] Installation complete!"
+echo "[ScleraX] ========================================"
+echo ""
+echo "Service status:"
+systemctl --no-pager status ScleraX-auth.service | head -5
+echo "---"
+systemctl --no-pager status ScleraX-system.service | head -5
+echo ""
+echo "Useful commands:"
+echo "  sudo systemctl status ScleraX-auth"
+echo "  sudo systemctl status ScleraX-system"
+echo "  sudo journalctl -u ScleraX-auth -f"
+echo "  sudo tail -f /opt/soc-testing/logs/auth.out.log"
+echo "  sudo tail -f /opt/soc-testing/logs/system.out.log"
+echo ""
+echo "To uninstall: sudo /opt/soc-testing/collectors/uninstall_service_linux.sh"

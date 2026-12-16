@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScleraX — Security Operations. Deception. Intelligence</title>
+  <meta name="description" content="ScleraX — The simplest Cyber Deception & Autonomous SOC platform you'll ever use. Deploy decoys, trap adversaries, and automate containment.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/dashboard/logo.svg">
+  <link rel="stylesheet" href="/dashboard/styles.css?v=3.1.0">
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER NAVIGATION
+       ====================================================================== -->
+  <header class="site-nav">
+    <div class="container">
+      <a href="#top" class="nav-brand">
+        <div class="nav-logo-icon">
+          <img src="/dashboard/logo.svg" alt="ScleraX Logo">
+        </div>
+        <span class="nav-brand-title">ScleraX</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#features" class="nav-link">Overview</a></li>
+          <li><a href="#dashboard-preview" class="nav-link">Dashboard</a></li>
+          <li><a href="#how-it-works" class="nav-link">How it works</a></li>
+          <li><a href="#playbooks" class="nav-link">Playbooks</a></li>
+          <li><a href="/console" class="nav-link">Live Telemetry</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/console" class="nav-btn-login">Live Console</a>
+        <a href="/console" class="nav-btn-cta">Deploy Decoys</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       HERO SECTION (SCREENSHOT 1)
+       ====================================================================== -->
+  <section class="hero-section" id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Hero Text Content -->
+        <div class="hero-content">
+          <h1 class="hero-title">
+            The 
+            <span class="highlight-wrap">
+              simplest
+              <svg class="highlight-curve" viewBox="0 0 160 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 10C42 2.5 118 2.5 157 9" stroke="#DC9657" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            SOC &amp; deception platform you'll ever use
+          </h1>
+
+          <p class="hero-subhead">
+            Deploy high-fidelity honeypot grids in seconds, catch zero-day adversaries before they reach production databases, and let autonomous AI investigate payloads, map MITRE ATT&CK tactics, and auto-quarantine hostile IPs.
+          </p>
+
+          <div class="hero-social-proof">
+            <div class="avatar-stack">
+              <span class="avatar-circle" style="background:#FFE4E6;color:#E11D48">HS</span>
+              <span class="avatar-circle" style="background:#E0E7FF;color:#4338CA">AD</span>
+              <span class="avatar-circle" style="background:#DCFCE7;color:#15803D">VK</span>
+              <span class="avatar-circle" style="background:#FEF3C7;color:#B45309">RM</span>
+              <span class="avatar-circle" style="background:#F3E8FF;color:#7E22CE">SA</span>
+            </div>
+            <span class="social-proof-text">Join 500+ SecOps engineers &amp; defenders</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="/console" class="btn btn-primary">
+              <span>Launch Live SOC Console</span>
+              <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>
+            </a>
+            <a href="#dashboard-preview" class="btn btn-secondary">
+              <span>Explore Features</span>
+            </a>
+          </div>
+
+          <div class="hero-live-badge">
+            <span class="live-pulse-dot"></span>
+            <span id="hero-live-status-text">12 Decoy Sensors Online &middot; Zero False Positives &middot; AI Active</span>
+          </div>
+        </div>
+
+        <!-- Hero Circular Vector Illustration (Animated Decomposed Mesh) -->
+        <div class="hero-visual" id="hero-interactive-scene">
+          <div class="hero-circle-backdrop">
+            <!-- Radar Sonar Pulse Rings -->
+            <div class="sonar-ring sonar-ring-1"></div>
+            <div class="sonar-ring sonar-ring-2"></div>
+            <div class="sonar-ring sonar-ring-3"></div>
+
+            <!-- Base Canvas Stage Container -->
+            <div class="hero-scene-stage" id="hero-stage">
+              
+              <!-- SVG Animated Network Laser Lines -->
+              <svg class="hero-network-svg" viewBox="0 0 662 665" preserveAspectRatio="xMidYMid meet">
+                <line class="laser-beam beam-tl" x1="331" y1="365" x2="212" y2="216" />
+                <line class="laser-beam beam-ml" x1="331" y1="385" x2="146" y2="338" />
+                <line class="laser-beam beam-tc" x1="331" y1="340" x2="332" y2="165" />
+                <line class="laser-beam beam-tr" x1="331" y1="365" x2="459" y2="231" />
+                <line class="laser-beam beam-mr" x1="331" y1="385" x2="517" y2="354" />
+              </svg>
+
+              <!-- Center Base: Cloud, Analyst, Globe & Shadow -->
+              <img src="/dashboard/images/vector_soc_base.png" alt="ScleraX SOC Cloud Defender" class="hero-base-illustration">
+
+              <!-- LEFT NODES: Fly & Pop in from the LEFT -->
+              <div class="hero-node node-left node-tl-workstation" title="Synthetic Workstation Decoy">
+                <img src="/dashboard/images/node_top_left_workstation.png" alt="Workstation Decoy">
+                <span class="node-pulse-indicator"></span>
+              </div>
+
+              <div class="hero-node node-left node-ml-monitor" title="Virtual Sandbox Decoy Node">
+                <img src="/dashboard/images/node_mid_left_monitor.png" alt="Monitor Decoy">
+                <span class="node-pulse-indicator"></span>
+              </div>
+
+              <!-- RIGHT NODES: Fly & Pop in from the RIGHT -->
+              <div class="hero-node node-right node-tr-laptop" title="SOC Responder Deception Console">
+                <img src="/dashboard/images/node_top_right_laptop.png" alt="Laptop Operator">
+                <span class="node-pulse-indicator"></span>
+              </div>
+
+              <div class="hero-node node-right node-mr-server" title="High-Interaction Server Decoy Mesh">
+                <img src="/dashboard/images/node_mid_right_server.png" alt="Server Decoy Mesh">
+                <span class="node-pulse-indicator"></span>
+                <span class="server-led-cluster">
+                  <i class="led-dot led-1"></i>
+                  <i class="led-dot led-2"></i>
+                  <i class="led-dot led-3"></i>
+                </span>
+              </div>
+
+              <!-- TOP & CENTER NODES -->
+              <div class="hero-node node-top node-tc-phone" title="Zero-Trust Mobile MFA Honeytoken">
+                <img src="/dashboard/images/node_top_center_phone.png" alt="Phone MFA Tripwire">
+                <span class="node-pulse-indicator"></span>
+              </div>
+
+              <div class="hero-node node-center node-zero-trust" title="Autonomous Breach Containment Active">
+                <img src="/dashboard/images/node_zero_trust_badge.png" alt="Zero-Trust Containment">
+                <span class="badge-shockwave-ring"></span>
+              </div>
+
+              <!-- Floating Micro Security Badges -->
+              <div class="micro-badge badge-shield">
+                <span class="material-symbols-outlined">shield</span>
+              </div>
+              <div class="micro-badge badge-key">
+                <span class="material-symbols-outlined">key</span>
+              </div>
+              <div class="micro-badge badge-wifi">
+                <span class="material-symbols-outlined">wifi</span>
+              </div>
+              <div class="micro-badge badge-lock">
+                <span class="material-symbols-outlined">lock</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION: WE MAKE CYBER DECEPTION UNDERSTANDABLE (SCREENSHOT 1)
+       ====================================================================== -->
+  <section class="section-intro text-center reveal-init" id="features">
+    <div class="container">
+      <h2 class="section-heading-lg">We make Cyber Deception understandable (finally!)</h2>
+      <p class="section-subhead">
+        Use our autonomous deception grid and AI investigation to outsmart attackers and neutralize breaches in real time.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FEATURE CARDS 2x2 GRID (SCREENSHOT 1 & 2)
+       ====================================================================== -->
+  <section class="features-grid-section">
+    <div class="container">
+      <!-- ROW 1 (Screenshot 1 Bottom) -->
+      <div class="features-grid-2col reveal-stagger">
+        <!-- Card 1: Intuitive Dashboard -->
+        <div class="feature-card reveal-init">
+          <div class="card-preview-dashboard">
+            <img src="/dashboard/images/vector_hacker_hoodie.png" alt="Intrusion Deception Monitoring">
+            <div class="preview-badge-status">
+              <span class="live-pulse-dot"></span>
+              <span>Adversary Trapped</span>
+            </div>
+          </div>
+          <div class="feature-card-content">
+            <h3 class="feature-card-title">Intuitive dashboard</h3>
+            <p class="feature-card-desc">
+              No jargon! Get a crystal-clear explanation of what every intrusion attempt means for your infrastructure. All decoy triggers have automated AI root-cause analysis, payload decoding, and MITRE ATT&CK mapping.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2: Smart Tasks Tailored -->
+        <div class="feature-card reveal-init">
+          <div class="smart-tasks-preview-wrap">
+            <div>
+              <h3 class="feature-card-title">Smart tasks tailored to your infrastructure</h3>
+              <p class="feature-card-desc" style="margin-bottom:18px">
+                Step-by-step guides to every critical defense action you need to take to optimize your decoy traps and automatically block hostile attacker IPs.
+              </p>
+              <span class="pill-badge pill-green">Autonomous means ZERO EFFORT 🛡️</span>
+            </div>
+            
+            <div class="mockup-task-stack">
+              <div class="mockup-task-item">
+                <span class="mockup-task-icon icon-g">G</span>
+                <div class="mockup-task-bars">
+                  <div class="mock-bar-long"></div>
+                  <div class="mock-bar-short"></div>
+                </div>
+              </div>
+              <div class="mockup-task-item">
+                <span class="mockup-task-icon icon-t">🛡️</span>
+                <div class="mockup-task-bars">
+                  <div class="mock-bar-long" style="width:70%"></div>
+                  <div class="mock-bar-short" style="width:35%"></div>
+                </div>
+              </div>
+              <div class="mockup-task-item">
+                <span class="mockup-task-icon icon-b">⚡</span>
+                <div class="mockup-task-bars">
+                  <div class="mock-bar-long" style="width:85%"></div>
+                  <div class="mock-bar-short" style="width:50%"></div>
+                </div>
+              </div>
+              <div class="mockup-task-item">
+                <span class="mockup-task-icon icon-p">📍</span>
+                <div class="mockup-task-bars">
+                  <div class="mock-bar-long" style="width:60%"></div>
+                  <div class="mock-bar-short" style="width:40%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 2 (Screenshot 2 Top) -->
+      <div class="features-grid-2col reveal-stagger">
+        <!-- Card 3: Defense Posture Score -->
+        <div class="feature-card reveal-init">
+          <div class="card-score-layout">
+            <div>
+              <h3 class="feature-card-title">Infrastructure defense score</h3>
+              <p class="feature-card-desc">
+                Your infrastructure has a clear security score that changes dynamically as you perform the easy Smart Tasks which show you how to harden your network decoy perimeter.
+              </p>
+            </div>
+            <div class="score-phone-mock">
+              <div class="score-phone-notch"></div>
+              <div class="score-donut-wrap">
+                <svg viewBox="0 0 36 36" style="width:90px;height:90px;transform:rotate(-90deg)">
+                  <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#F1ECE2" stroke-width="4"/>
+                  <path class="gauge-donut-circle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#10B981" stroke-dasharray="100, 100" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <div style="position:absolute;display:flex;flex-direction:column;align-items:center">
+                  <span class="score-donut-val" id="score-counter-feat">94</span>
+                  <span style="font-size:8px;font-weight:700;color:#059669">FORTIFIED</span>
+                </div>
+              </div>
+              <span class="score-donut-badge">Decoy Mesh Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Millions of Signatures -->
+        <div class="feature-card reveal-init">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center">
+            <div>
+              <h3 class="feature-card-title">Millions of attack signatures</h3>
+              <p class="feature-card-desc">
+                Discover adversary patterns and exploit campaigns with real-time threat intelligence feeds, Sigma rule matching, and automated correlation against Wazuh security standards.
+              </p>
+            </div>
+            <div class="card-signatures-preview">
+              <div class="sig-bar-card">
+                <div class="sig-bar-label">
+                  <span style="color:#FF5E36">SQL Injection</span>
+                </div>
+                <div class="sig-bar-chart">
+                  <div class="sig-bar-col" style="height:10px"></div>
+                  <div class="sig-bar-col" style="height:18px"></div>
+                  <div class="sig-bar-col" style="height:14px"></div>
+                  <div class="sig-bar-col" style="height:24px"></div>
+                </div>
+              </div>
+              <div class="sig-bar-card">
+                <div class="sig-bar-label">
+                  <span style="color:#2563EB">SSH Brute-Force</span>
+                </div>
+                <div class="sig-bar-chart">
+                  <div class="sig-bar-col" style="height:8px;background:#2563EB"></div>
+                  <div class="sig-bar-col" style="height:12px;background:#2563EB"></div>
+                  <div class="sig-bar-col" style="height:22px;background:#2563EB"></div>
+                  <div class="sig-bar-col" style="height:16px;background:#2563EB"></div>
+                </div>
+              </div>
+              <div class="sig-bar-card">
+                <div class="sig-bar-label">
+                  <span style="color:#10B981">Canary Access</span>
+                </div>
+                <div class="sig-bar-chart">
+                  <div class="sig-bar-col" style="height:14px;background:#10B981"></div>
+                  <div class="sig-bar-col" style="height:6px;background:#10B981"></div>
+                  <div class="sig-bar-col" style="height:19px;background:#10B981"></div>
+                  <div class="sig-bar-col" style="height:11px;background:#10B981"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION: STRESS-FREE DASHBOARD (SCREENSHOT 2)
+       ====================================================================== -->
+  <section class="stress-free-section" id="dashboard-preview">
+    <div class="container text-center reveal-init">
+      <h2 class="section-heading-lg">Stress-free dashboard</h2>
+      <p class="section-subhead">
+        No more getting overwhelmed with indecipherable log streams, obscure to-do's, and endless false-positive alert fatigue.
+      </p>
+
+      <!-- Embedded Dashboard Container (Exact Match to Screenshot 2) -->
+      <div class="dashboard-showcase-container text-left reveal-init" style="text-align:left">
+        <!-- Slim Left Sidebar -->
+        <aside class="dash-mock-sidebar" id="mock-sidebar">
+          <div class="dash-mock-brand-icon">
+            <img src="/dashboard/logo.svg" alt="ScleraX">
+          </div>
+          <div class="dash-mock-nav-item active" data-view="Overview" title="Overview">
+            <span class="material-symbols-outlined" style="font-size:20px">speed</span>
+          </div>
+          <div class="dash-mock-nav-item" data-view="Decoy Grid" title="Decoy Grid">
+            <span class="material-symbols-outlined" style="font-size:20px">sensors</span>
+          </div>
+          <div class="dash-mock-nav-item" data-view="Sessions" title="Sessions">
+            <span class="material-symbols-outlined" style="font-size:20px">person_pin</span>
+          </div>
+          <div class="dash-mock-nav-item" data-view="Terminal Console" title="Terminal Console">
+            <span class="material-symbols-outlined" style="font-size:20px">terminal</span>
+          </div>
+          <div class="dash-mock-nav-item" data-view="Geo Telemetry" title="Geo Telemetry">
+            <span class="material-symbols-outlined" style="font-size:20px">public</span>
+          </div>
+          <div class="dash-mock-nav-item" data-view="Canary Tokens" title="Canary Tokens">
+            <span class="material-symbols-outlined" style="font-size:20px">vpn_key</span>
+          </div>
+          <div class="dash-mock-nav-item" data-view="Alerts" title="Alerts">
+            <span class="material-symbols-outlined" style="font-size:20px">notifications</span>
+          </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <div class="dash-mock-main">
+          <!-- Top Sub-Header & Metadata -->
+          <div class="dash-mock-header">
+            <div>
+              <div class="dash-mock-domain">
+                <span>ScleraX-sentinel.internal</span>
+                <span class="pill-badge pill-green" style="font-size:11px">ONLINE</span>
+              </div>
+              <div class="dash-mock-tags" style="margin-top:4px">
+                My infrastructure is <span class="tag-badge tag-orange">hybrid cloud</span> protected by <span class="tag-badge tag-navy">autonomous ai</span>
+              </div>
+            </div>
+            <div>
+              <a href="/console" class="btn btn-secondary" style="padding:6px 16px;font-size:0.85rem">
+                <span>Open Terminal</span>
+                <span class="material-symbols-outlined" style="font-size:14px">launch</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Top 2 Metrics Cards Grid -->
+          <div class="dash-mock-top-cards">
+            <!-- Metric Card 1: Decoys Online -->
+            <div class="dash-mock-card">
+              <div class="dash-mock-card-header">
+                <span class="material-symbols-outlined" style="color:#10B981;font-size:26px">sensors</span>
+                <button class="btn-circle-plus" title="Quick Add Sensor" onclick="triggerToast('Decoy Sensor Provisioning: Deployed Synthetic Redis Decoy on port 6379')">
+                  <span class="material-symbols-outlined" style="font-size:18px">add</span>
+                </button>
+              </div>
+              <div class="dash-metric-title">Decoy Sensors Online</div>
+              <div class="dash-metric-val" id="metric-decoys-count">12 <span style="font-size:1.1rem;color:var(--ink-400);font-weight:600">/ 12</span></div>
+              <div class="dash-metric-sub">
+                <span>Active Honeypots</span>
+                <span style="color:var(--coral-500);font-weight:700">0 Breaches Detected</span>
+              </div>
+            </div>
+
+            <!-- Metric Card 2: Deception Posture Score -->
+            <div class="dash-mock-card">
+              <div class="dash-mock-card-header">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="material-symbols-outlined" style="color:#F59E0B;font-size:26px">security</span>
+                  <span class="pill-badge pill-yellow" style="font-size:11px">Needs work</span>
+                </div>
+                <button class="btn-circle-plus" title="Improve Security Score" onclick="triggerToast('Running Autonomous Defense Audit: 2 improvements suggested')">
+                  <span class="material-symbols-outlined" style="font-size:18px">add</span>
+                </button>
+              </div>
+              <div class="score-circle-container">
+                <div>
+                  <div class="dash-metric-title">Deception Health Score</div>
+                  <a href="/console" style="color:var(--blue-600);font-size:0.85rem;font-weight:600;display:inline-flex;align-items:center;gap:4px;margin-top:6px">
+                    <span>View Audit</span>
+                    <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span>
+                  </a>
+                </div>
+                <div class="gauge-donut" style="margin-left:auto">
+                  <svg viewBox="0 0 36 36" style="width:78px;height:78px;transform:rotate(-90deg)">
+                    <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#F1ECE2" stroke-width="4"/>
+                    <path class="gauge-donut-circle-mock" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#F59E0B" stroke-dasharray="100, 100" stroke-width="4" stroke-linecap="round"/>
+                  </svg>
+                  <div class="gauge-number" id="score-counter-mock">78</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Wide Card: Smart Tasks Widget -->
+          <div class="dash-mock-tasks-card">
+            <div class="dash-tasks-header">
+              <div class="dash-tasks-title-group">
+                <span class="material-symbols-outlined" style="color:#F59E0B;font-size:24px">lightbulb</span>
+                <h3>Smart Tasks</h3>
+              </div>
+              <div class="dash-tasks-tabs">
+                <button class="task-tab-btn active" data-tab="improvements" onclick="switchTaskTab('improvements', this)">IMPROVEMENTS</button>
+                <button class="task-tab-btn" data-tab="deception" onclick="switchTaskTab('deception', this)">DECEPTION</button>
+                <button class="task-tab-btn" data-tab="quarantine" onclick="switchTaskTab('quarantine', this)">QUARANTINE</button>
+              </div>
+            </div>
+
+            <!-- Task Items List -->
+            <div class="dash-tasks-list" id="smart-tasks-container">
+              <!-- Task 1 -->
+              <div class="dash-task-row" onclick="triggerToast('Executing Smart Task: MySQL honey-credentials rotated successfully.')">
+                <div class="dash-task-left">
+                  <div class="dash-task-icon-wrap">
+                    <span class="material-symbols-outlined" style="font-size:20px">key</span>
+                  </div>
+                  <div class="dash-task-text">
+                    <h4>Harden MySQL Decoy Honey-Credentials</h4>
+                    <p>Deploy synthetic user table with fake bcrypt hashes to poison attacker exfiltration attempts.</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined dash-task-arrow">chevron_right</span>
+              </div>
+
+              <!-- Task 2 -->
+              <div class="dash-task-row" onclick="triggerToast('Executing Smart Task: IP 198.51.100.42 quarantined on WAF edge firewall.')">
+                <div class="dash-task-left">
+                  <div class="dash-task-icon-wrap">
+                    <span class="material-symbols-outlined" style="font-size:20px">block</span>
+                  </div>
+                  <div class="dash-task-text">
+                    <h4>Quarantine Ingress IP 198.51.100.42</h4>
+                    <p>Automated WAF edge firewall rule to sever adversary command &amp; control after 5 unauthorized decoy probes.</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined dash-task-arrow">chevron_right</span>
+              </div>
+
+              <!-- Task 3 -->
+              <div class="dash-task-row" onclick="triggerToast('Executing Smart Task: AWS S3 fake canary bucket token deployed.')">
+                <div class="dash-task-left">
+                  <div class="dash-task-icon-wrap">
+                    <span class="material-symbols-outlined" style="font-size:20px">cloud_done</span>
+                  </div>
+                  <div class="dash-task-text">
+                    <h4>Deploy AWS S3 Canary Token</h4>
+                    <p>Generate high-interaction fake cloud storage bucket keys to instantly alert on internal lateral movement.</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined dash-task-arrow">chevron_right</span>
+              </div>
+            </div>
+
+            <!-- Floating Plus Button -->
+            <button class="dash-floating-plus" title="Add Custom Defense Rule" onclick="triggerToast('Opening Custom Rule Builder in Console...'); setTimeout(() => { window.location.href='/console#decoy-grid'; }, 600)">
+              <span class="material-symbols-outlined" style="font-size:22px">add</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3-COLUMN FEATURE HIGHLIGHTS (SCREENSHOT 2)
+       ====================================================================== -->
+  <section class="features-3col-section">
+    <div class="container">
+      <div class="features-3col-grid reveal-stagger">
+        <!-- Col 1: Instant Security Audit -->
+        <div class="feature-col-card reveal-init">
+          <div class="feature-col-icon">
+            <span class="material-symbols-outlined">search</span>
+          </div>
+          <h3 class="feature-col-title">Instant security audit</h3>
+          <p class="feature-col-desc">
+            Quickly scan any URL, subnet, or decoy endpoint to discover exposure vectors right away, explained simply and stress-free.
+          </p>
+        </div>
+
+        <!-- Col 2: Easy to use Deception tools -->
+        <div class="feature-col-card reveal-init">
+          <div class="feature-col-icon">
+            <span class="material-symbols-outlined">key</span>
+          </div>
+          <h3 class="feature-col-title">Easy to use Deception tools</h3>
+          <p class="feature-col-desc">
+            No need for expensive enterprise honeynet hardware. Deploy lightweight honeypot sensors, HTTP traps, SSH tarpits, and canary tokens in 1 click.
+          </p>
+        </div>
+
+        <!-- Col 3: Autonomous SOC Playbooks -->
+        <div class="feature-col-card reveal-init">
+          <div class="feature-col-icon">
+            <span class="material-symbols-outlined">lightbulb</span>
+          </div>
+          <h3 class="feature-col-title">Autonomous SOC playbooks</h3>
+          <p class="feature-col-desc">
+            Neutralizing cyber breaches means decisive action! We give you pre-built playbooks that contain ransomware, isolate compromised nodes, and auto-submit PR patches.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       TESTIMONIALS ROW 1 (SCREENSHOT 2)
+       ====================================================================== -->
+  <section class="testimonials-row-section">
+    <div class="container">
+      <div class="testimonials-grid reveal-stagger">
+        <div class="testimonial-card reveal-init">
+          <div class="stars-rating">★★★★★</div>
+          <p class="testimonial-quote">
+            "I'm very impressed with how quickly the honeypots trapped the reconnaissance scanners. Cleanest SOC interface I've ever experienced."
+          </p>
+          <div class="testimonial-author">
+            <span class="avatar-circle" style="width:32px;height:32px;background:#E2E8F0;font-size:11px">JD</span>
+            <span class="testimonial-name">JERED @ ONEPITCH.CO</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal-init">
+          <div class="stars-rating">★★★★★</div>
+          <p class="testimonial-quote">
+            "Easy to use and remarkably effective. It gives our engineering team immediate clarity on adversarial campaigns without the noise."
+          </p>
+          <div class="testimonial-author">
+            <span class="avatar-circle" style="width:32px;height:32px;background:#CBD5E1;font-size:11px">TO</span>
+            <span class="testimonial-name">THIERRY @ OXW.FR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       VECTOR SHOWCASE: ACTIVE DECEPTION & PERIMETER FORTIFICATION
+       ====================================================================== -->
+  <section class="features-grid-section" style="padding-top:20px;padding-bottom:60px">
+    <div class="container">
+      <div class="features-grid-2col reveal-stagger">
+        <!-- Showcase 1: Canary Tokens with vector_phishing_trap.png -->
+        <div class="feature-card reveal-init" style="padding:36px">
+          <div style="background:#F7F5EE;border-radius:var(--radius-lg);padding:24px;display:flex;align-items:center;justify-content:center;height:240px;overflow:hidden">
+            <img src="/dashboard/images/vector_phishing_trap.png" alt="Canary Deception Traps" style="max-height:220px;object-fit:contain;transition:var(--transition)">
+          </div>
+          <div class="feature-card-content">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <span class="pill-badge pill-coral">Canary Trapping</span>
+              <span style="font-size:12px;color:var(--ink-400);font-weight:600">Zero False Positives</span>
+            </div>
+            <h3 class="feature-card-title">Canary Tokens &amp; Phishing Baits</h3>
+            <p class="feature-card-desc">
+              Lure adversaries into accessing synthetic credentials, fake AWS keys, and honey-tokens. The instant an unauthorized probe touches a canary token, ScleraX captures their forensic fingerprint and notifies your response team.
+            </p>
+          </div>
+        </div>
+
+        <!-- Showcase 2: Server Defense with vector_server_defense.png -->
+        <div class="feature-card reveal-init" style="padding:36px">
+          <div style="background:#F7F5EE;border-radius:var(--radius-lg);padding:24px;display:flex;align-items:center;justify-content:center;height:240px;overflow:hidden">
+            <img src="/dashboard/images/vector_server_defense.png" alt="Hardened Server Defense" style="max-height:220px;object-fit:contain;transition:var(--transition)">
+          </div>
+          <div class="feature-card-content">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <span class="pill-badge pill-blue">Perimeter Fortified</span>
+              <span style="font-size:12px;color:var(--ink-400);font-weight:600">Isolated Sandbox</span>
+            </div>
+            <h3 class="feature-card-title">Hardened Infrastructure &amp; Decoys</h3>
+            <p class="feature-card-desc">
+              Every decoy sensor emulates real production services (MySQL, Redis, SSH, HTTP) with believable latency and realistic protocol handshakes, isolating attackers in a sandbox while keeping genuine core servers completely unexposed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION: HOW DOES IT WORK? (SCREENSHOT 2 & 3)
+       ====================================================================== -->
+  <section class="how-it-works-section" id="how-it-works">
+    <div class="container text-center reveal-init">
+      <h2 class="section-heading-lg">How does it work?</h2>
+      <p class="section-subhead">
+        A seamless 4-step autonomous deception loop protecting your systems around the clock.
+      </p>
+
+      <div class="steps-grid text-left reveal-stagger" style="text-align:left">
+        <div class="step-card reveal-init">
+          <div class="step-num">1</div>
+          <h4 class="step-title">Deploy Decoys</h4>
+          <p class="step-desc">
+            Spin up lightweight synthetic decoys disguised as MySQL, SSH, Redis, and HTTP login portals in under 10 seconds.
+          </p>
+        </div>
+
+        <div class="step-card reveal-init">
+          <div class="step-num">2</div>
+          <h4 class="step-title">Lure Adversaries</h4>
+          <p class="step-desc">
+            Adversaries target low-hanging honeypots while your real production databases and servers remain completely invisible.
+          </p>
+        </div>
+
+        <div class="step-card reveal-init">
+          <div class="step-num">3</div>
+          <h4 class="step-title">AI Deep Attribution</h4>
+          <p class="step-desc">
+            Autonomous Gemini AI correlates incoming payloads against MITRE ATT&CK tactics, Sigma rules, and IOC threat feeds.
+          </p>
+        </div>
+
+        <div class="step-card reveal-init">
+          <div class="step-num">4</div>
+          <h4 class="step-title">Auto-Quarantine</h4>
+          <p class="step-desc">
+            Instant edge firewall and WAF rules drop attacker traffic while generating verified GitHub PR hotfixes automatically.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION: POWERFUL DEFENSE PLAYBOOKS (SCREENSHOT 3)
+       ====================================================================== -->
+  <section class="playbooks-section" id="playbooks">
+    <div class="container">
+      <div class="playbooks-header reveal-init">
+        <span class="pill-badge pill-yellow" style="margin-bottom:14px">Active Playbooks</span>
+        <h2 class="section-heading-lg">Powerful Defense Playbooks</h2>
+        <p class="section-subhead">
+          Never be lost for what to do during an active incident! Our playbooks guide your team to isolate compromised hosts and patch vulnerabilities instantly.
+        </p>
+      </div>
+
+      <!-- 6 Playbook Cards in a 3x2 Grid (Exact Match to Screenshot 3) -->
+      <div class="playbooks-grid reveal-stagger">
+        <!-- Playbook 1 -->
+        <div class="playbook-card reveal-init">
+          <div class="playbook-icon-wrap orange">
+            <span class="material-symbols-outlined">code</span>
+          </div>
+          <h4 class="playbook-card-title">SQL Injection Decoy Trap</h4>
+          <p class="playbook-card-desc">
+            Intercept SQLi injection probes on web endpoints, serve deceptive synthetic data, and poison attacker exfiltration attempts.
+          </p>
+        </div>
+
+        <!-- Playbook 2 -->
+        <div class="playbook-card reveal-init">
+          <div class="playbook-icon-wrap orange">
+            <span class="material-symbols-outlined">terminal</span>
+          </div>
+          <h4 class="playbook-card-title">SSH Brute-Force Tarpit</h4>
+          <p class="playbook-card-desc">
+            Stall brute-force botnets with infinite delayed banners, capture credential dictionaries, and pinpoint geographic origins.
+          </p>
+        </div>
+
+        <!-- Playbook 3 -->
+        <div class="playbook-card reveal-init">
+          <div class="playbook-icon-wrap orange">
+            <span class="material-symbols-outlined">rocket_launch</span>
+          </div>
+          <h4 class="playbook-card-title">Ransomware Canary Traps</h4>
+          <p class="playbook-card-desc">
+            Deploy fake SMB network shares and canary files that trigger immediate host network isolation if encryption is attempted.
+          </p>
+        </div>
+
+        <!-- Playbook 4 -->
+        <div class="playbook-card reveal-init">
+          <div class="playbook-icon-wrap orange">
+            <span class="material-symbols-outlined">api</span>
+          </div>
+          <h4 class="playbook-card-title">API &amp; Webhook Poisoning</h4>
+          <p class="playbook-card-desc">
+            Expose synthetic bearer tokens and poisoned webhooks that alert your SOC center the instant an adversary tests them.
+          </p>
+        </div>
+
+        <!-- Playbook 5 -->
+        <div class="playbook-card reveal-init">
+          <div class="playbook-icon-wrap orange">
+            <span class="material-symbols-outlined">bookmark</span>
+          </div>
+          <h4 class="playbook-card-title">Automated GitHub PR Hotfix</h4>
+          <p class="playbook-card-desc">
+            Autonomous AI generates verified code diffs and opens pull requests on your repository to permanently patch discovered attack vectors.
+          </p>
+        </div>
+
+        <!-- Playbook 6 -->
+        <div class="playbook-card reveal-init">
+          <div class="playbook-icon-wrap orange">
+            <span class="material-symbols-outlined">travel_explore</span>
+          </div>
+          <h4 class="playbook-card-title">MITRE ATT&amp;CK Matrix Mapping</h4>
+          <p class="playbook-card-desc">
+            Automatically classify adversary tactics against enterprise cybersecurity matrices for audit compliance and executive reporting.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       TESTIMONIALS ROW 2 (SCREENSHOT 3)
+       ====================================================================== -->
+  <section class="testimonials-row-section">
+    <div class="container">
+      <div class="testimonials-grid reveal-stagger">
+        <div class="testimonial-card reveal-init">
+          <div class="stars-rating">★★★★★</div>
+          <p class="testimonial-quote">
+            "ScleraX does a really great job at presenting threat telemetry, keeping our security team informed without causing alert fatigue."
+          </p>
+          <div class="testimonial-author">
+            <span class="avatar-circle" style="width:32px;height:32px;background:#FDE68A;font-size:11px">MS</span>
+            <span class="testimonial-name">MARTIN @ SALESFLOWCOACH.APP</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal-init">
+          <div class="stars-rating">★★★★★</div>
+          <p class="testimonial-quote">
+            "ScleraX helped us neutralize automated credential stuffing attacks within minutes of going live. It makes deception security so simple."
+          </p>
+          <div class="testimonial-author">
+            <span class="avatar-circle" style="width:32px;height:32px;background:#BFDBFE;font-size:11px">SD</span>
+            <span class="testimonial-name">STEVE @ DEVINPUBLIC.COM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       BOTTOM CTA BANNER (SCREENSHOT 3 BOTTOM)
+       ====================================================================== -->
+  <section class="cta-banner-section">
+    <div class="container">
+      <div class="cta-banner-card reveal-init">
+        <!-- Subtle Topographic Wavy Vector Lines -->
+        <svg class="cta-banner-bg-lines" viewBox="0 0 1000 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-50 120 C180 80 320 220 540 160 C760 100 890 240 1050 180" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M-50 180 C200 140 340 280 560 220 C780 160 910 300 1050 240" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M-50 60 C160 20 300 160 520 100 C740 40 870 180 1050 120" stroke="#FFFFFF" stroke-width="1.5"/>
+        </svg>
+
+        <div class="cta-banner-content">
+          <h2 class="cta-banner-title">Defend your infrastructure with effortless deception</h2>
+          <p class="cta-banner-sub">
+            Get your business and applications protected with actionable honeypots, autonomous SOC investigation, and zero false positives.
+          </p>
+          <a href="/console" class="btn btn-cta-navy">
+            <span>Launch Live SOC Console</span>
+            <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>
+          </a>
+          <div class="cta-banner-footnote">
+            No credit card required &middot; Instant setup in under 60 seconds
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SITE FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo-icon">
+            <img src="/dashboard/logo.svg" alt="ScleraX">
+          </div>
+          <span class="footer-brand-title">ScleraX.AI</span>
+          <span class="pill-badge pill-green" style="font-size:11px">SYSTEM HEALTHY</span>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="#top" class="footer-link">Home</a></li>
+          <li><a href="#features" class="footer-link">Features</a></li>
+          <li><a href="#playbooks" class="footer-link">Playbooks</a></li>
+          <li><a href="/console" class="footer-link">Live SOC Console</a></li>
+          <li><a href="https://github.com/expertise03/ScleraX" target="_blank" class="footer-link">GitHub</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 ScleraX.AI &middot; Security Operations. Deception. Intelligence. All rights reserved.</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="live-pulse-dot"></span>
+          <span>Listeners: 8050 (HTTP), 2222 (SSH), 3306 (MySQL), 8080 (WAF)</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING TOAST NOTIFICATION -->
+  <div id="toast-notification" style="position:fixed;bottom:24px;right:24px;z-index:9999;background:#0F172A;color:#FFFFFF;padding:14px 22px;border-radius:12px;font-size:0.92rem;font-weight:600;display:none;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.15)">
+    <span class="material-symbols-outlined" style="color:#10B981;font-size:20px">check_circle</span>
+    <span id="toast-text">Action completed</span>
+  </div>
+
+  <!-- INTERACTIVE CLIENT SCRIPT -->
+  <script>
+    // Toast Notification helper
+    let toastTimer;
+    function triggerToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const text = document.getElementById('toast-text');
+      text.textContent = message;
+      toast.style.display = 'flex';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3500);
+    }
+
+    // Smart Tasks tab switching
+    const tasksData = {
+      improvements: [
+        { icon: 'key', title: 'Harden MySQL Decoy Honey-Credentials', desc: 'Deploy synthetic user table with fake bcrypt hashes to poison attacker exfiltration attempts.' },
+        { icon: 'block', title: 'Quarantine Ingress IP 198.51.100.42', desc: 'Automated WAF edge firewall rule to sever adversary command & control after 5 unauthorized decoy probes.' },
+        { icon: 'cloud_done', title: 'Deploy AWS S3 Canary Token', desc: 'Generate high-interaction fake cloud storage bucket keys to instantly alert on internal lateral movement.' }
+      ],
+      deception: [
+        { icon: 'sensors', title: 'Activate SSH Endless Tarpit on Port 2222', desc: 'Delay automated brute-force attacks with byte-by-byte slow TCP banners to exhaust threat actor tools.' },
+        { icon: 'http', title: 'Simulate Admin Login Honeypot', desc: 'Trap credential harvesters attempting /admin and /wp-login with deceptive fake session cookies.' },
+        { icon: 'vpn_key', title: 'Seed Honey-Token in Git Repository', desc: 'Plant decoy API token in public test files to detect repository crawling bots immediately.' }
+      ],
+      quarantine: [
+        { icon: 'gavel', title: 'Block Subnet 203.0.113.0/24 (Hostile Scanner)', desc: 'Drop all inbound packets from known bulletproof hosting provider probing decoy listeners.' },
+        { icon: 'shield_with_heart', title: 'WAF Edge Auto-Rule Sync', desc: 'Synchronize Wazuh and Sigma signatures with Cloudflare / Envoy edge reverse proxy.' },
+        { icon: 'bolt', title: 'Autonomous GitHub PR Patching', desc: 'Generate auto-tested code hotfix for SQL injection vulnerability detected by decoy interceptor.' }
+      ]
+    };
+
+    function switchTaskTab(tabKey, btnElement) {
+      document.querySelectorAll('.task-tab-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      const container = document.getElementById('smart-tasks-container');
+      const items = tasksData[tabKey] || [];
+      
+      container.innerHTML = items.map(item => `
+        <div class="dash-task-row" onclick="triggerToast('Executing Task: ${item.title}...')">
+          <div class="dash-task-left">
+            <div class="dash-task-icon-wrap">
+              <span class="material-symbols-outlined" style="font-size:20px">${item.icon}</span>
+            </div>
+            <div class="dash-task-text">
+              <h4>${item.title}</h4>
+              <p>${item.desc}</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined dash-task-arrow">chevron_right</span>
+        </div>
+      `).join('');
+    }
+
+    // Try live telemetry fetch
+    async function updateLiveMetrics() {
+      try {
+        const res = await fetch('/api/v1/health');
+        if (res.ok) {
+          const data = await res.json();
+          const badge = document.getElementById('hero-live-status-text');
+          if (badge) {
+            badge.textContent = 'Decoy Mesh Live · 0 False Positives · Health: Healthy';
+          }
+        }
+      } catch (e) {
+        // Fallback gracefully
+      }
+    }
+
+    updateLiveMetrics();
+    setInterval(updateLiveMetrics, 15000);
+
+    // Interactive 3D Parallax & Ripple for Animated Hero Vector Scene
+    (function setupHeroSceneParallax() {
+      const scene = document.getElementById('hero-interactive-scene');
+      const stage = document.getElementById('hero-stage');
+      if (!scene || !stage) return;
+
+      scene.addEventListener('mousemove', (e) => {
+        const rect = scene.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+        // Subtle 3D tilt on the stage
+        stage.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+
+        // Differential Parallax depth for Left vs Right nodes
+        const nodesLeft = stage.querySelectorAll('.node-left');
+        const nodesRight = stage.querySelectorAll('.node-right');
+        nodesLeft.forEach(n => {
+          n.style.transform = `translate3d(${x * -18}px, ${y * -18}px, 25px)`;
+        });
+        nodesRight.forEach(n => {
+          n.style.transform = `translate3d(${x * 18}px, ${y * 18}px, 25px)`;
+        });
+      });
+
+      scene.addEventListener('mouseleave', () => {
+        stage.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+        const allNodes = stage.querySelectorAll('.hero-node');
+        allNodes.forEach(n => {
+          n.style.transform = '';
+        });
+      });
+
+      // Click to trigger ripple shockwave pulse across the mesh
+      scene.addEventListener('click', () => {
+        triggerToast('Decoy Sensor Mesh Synchronized: All 5 Nodes Active');
+        stage.classList.remove('hero-scene-pulse-active');
+        void stage.offsetWidth;
+        stage.classList.add('hero-scene-pulse-active');
+      });
+    })();
+
+    // Scroll reveal observer
+    (function setupScrollReveal() {
+      const revealElements = document.querySelectorAll('.reveal-init');
+      if (!('IntersectionObserver' in window)) {
+        revealElements.forEach(el => el.classList.add('revealed'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            
+            // Trigger health gauges if inside revealed element
+            const circleFeat = entry.target.querySelector('.gauge-donut-circle');
+            if (circleFeat && !circleFeat.classList.contains('animated')) {
+              circleFeat.classList.add('animated');
+              animateCounter('score-counter-feat', 94, 1400);
+            }
+            const circleMock = entry.target.querySelector('.gauge-donut-circle-mock');
+            if (circleMock && !circleMock.classList.contains('animated')) {
+              circleMock.classList.add('animated');
+              animateCounter('score-counter-mock', 78, 1400);
+            }
+
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => observer.observe(el));
+    })();
+
+    function animateCounter(id, targetVal, duration) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const start = 0;
+      const startTime = performance.now();
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeProgress = 1 - Math.pow(1 - progress, 3);
+        const currentVal = Math.round(start + (targetVal - start) * easeProgress);
+        el.textContent = currentVal;
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = targetVal;
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    // Frosted glass navbar on scroll
+    (function setupNavbarScroll() {
+      const nav = document.querySelector('.site-nav');
+      if (!nav) return;
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 25) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }, { passive: true });
+      if (window.scrollY > 25) nav.classList.add('scrolled');
+    })();
+
+    // Interactive mock dashboard navigation
+    (function setupMockDashboardSwitcher() {
+      const sidebar = document.getElementById('mock-sidebar');
+      if (!sidebar) return;
+      const items = sidebar.querySelectorAll('.dash-mock-nav-item');
+      items.forEach(item => {
+        item.addEventListener('click', () => {
+          items.forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+          const viewName = item.getAttribute('data-view') || 'Dashboard';
+          triggerToast(`Switching View: ${viewName} telemetry active`);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

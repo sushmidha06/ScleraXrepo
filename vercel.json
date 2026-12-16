@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "headers": [
+    {
+      "source": "/api/v1/sentinel/agent.js",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard", "destination": "/dashboard/index.html" },
+    { "source": "/console", "destination": "/dashboard/console.html" },
+    { "source": "/dashboard/console", "destination": "/dashboard/console.html" },
+    { "source": "/prototype", "destination": "/dashboard/prototype_console.html" },
+    { "source": "/medicare", "destination": "/honeypot/templates/medicare_portal.html" },
+    { "source": "/apps/medicare", "destination": "/honeypot/templates/medicare_portal.html" },
+    { "source": "/finance", "destination": "/honeypot/templates/finance_portal.html" },
+    { "source": "/finance-portal", "destination": "/honeypot/templates/finance_portal.html" },
+    { "source": "/portal", "destination": "/honeypot/templates/finance_portal.html" },
+    { "source": "/images/(.*)", "destination": "/dashboard/images/$1" },
+    { "source": "/api/v1/sentinel/agent.js", "destination": "/dashboard/sentinel_agent.js" },
+    { "source": "/health", "destination": "/api/index?__path=/health" },
+    { "source": "/t/(.*)", "destination": "/api/index?__path=/t/$1" },
+    { "source": "/canary/(.*)", "destination": "/api/index?__path=/canary/$1" },
+    { "source": "/api/(.*)", "destination": "/api/index?__path=/api/$1" }
+  ]
+}
