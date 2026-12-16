@@ -211,7 +211,7 @@ flowchart LR
 
 1. **Clone the repository**:
    ```bash
-    git clone https://github.com/expertise03/ScleraX.git
+    git clone https://github.com/sushmidha06/ScleraX.git
    cd ScleraX
    ```
 
@@ -292,6 +292,4 @@ pytest tests/ -v
 
 ---
 
-## License
-
-Distributed under the MIT License. See `LICENSE` for more information.
+## BUILT AT ActTrident AI Hackathon 2026
