@@ -293,3 +293,9 @@ pytest tests/ -v
 ---
 
 ## BUILT AT ActTrident AI Hackathon 2026
+## Project Video Explanation
+https://drive.google.com/file/d/1E-nHbqqgEKh7LN1agMQZbDsxgOw6NUNr/view?usp=drive_link
+
+
+
+
