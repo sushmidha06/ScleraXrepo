@@ -13,10 +13,9 @@ Instead of passive network logging or ungrounded blocking, ScleraX actively enta
 
 ## Project Attribution
 
-**Author:** Harini P<br>
+**Author:** HARINI P, SUSHMIDHA S, NITHYASRI B<br>
 **Department:** Artificial Intelligence and Data Science<br>
-**Institution:** Sri Manakula Vinayagar Engineering College<br>
-**Repository:** [expertise03/ScleraX](https://github.com/expertise03/ScleraX)
+**Institution:** Sri Manakula Vinayagar Engineering College
 
 ---
 
